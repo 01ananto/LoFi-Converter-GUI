@@ -1,0 +1,53 @@
+name: 𝕏-Bot Tesla News
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  curate-and-post:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bots/x-bot
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Restore bot state
+        uses: actions/cache@v4
+        with:
+          path: bots/x-bot/data/state.json
+          key: x-bot-state-${{ github.repository }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run 𝕏-Bot
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: gpt-4o-mini
+          DRY_RUN: ${{ vars.X_BOT_DRY_RUN || 'false' }}
+          MIN_SCORE_THRESHOLD: ${{ vars.X_BOT_MIN_SCORE || '62' }}
+        run: python run.py
+
+      - name: Save bot state
+        uses: actions/cache/save@v4
+        with:
+          path: bots/x-bot/data/state.json
+          key: x-bot-state-${{ github.repository }}
