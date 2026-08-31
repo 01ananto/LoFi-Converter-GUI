@@ -7,3 +7,4 @@ venv/*
 tmp.wav
 __pycache__
 temp.py
+bots/x-bot/.env

@@ -1,0 +1,78 @@
+bot:
+  name: "𝕏-Bot"
+  owner_username: "01Ananto"
+  dry_run: false
+  max_posts_per_run: 1
+  min_score_threshold: 62
+  min_minutes_between_posts: 25
+  tweet_gap_min_seconds: 240
+  tweet_gap_max_min_seconds: 720
+
+accounts:
+  priority:
+    wholemars: 3.5
+    DirtyTesLa: 3.0
+    ChuckCook: 2.8
+    Tesla: 3.2
+    elonmusk: 2.5
+  watch:
+    - aidrivrr
+    - AiDrivrr
+    - teslaownersSV
+    - SDembraski
+
+search_queries:
+  - "(Tesla OR Cybercab OR $TSLA OR FSD OR Optimus OR Robotaxi) -is:retweet -is:reply lang:en has:links"
+  - "(Cybercab OR \"software update\" OR \"summer update\") (Tesla OR FSD) -is:retweet lang:en"
+  - "from:wholemars OR from:DirtyTesLa OR from:ChuckCook -is:retweet"
+
+news_queries:
+  - Tesla
+  - Cybercab
+  - "Tesla FSD"
+
+feeds:
+  - url: "https://wholemars.net/feed/"
+    source: "Whole Mars Blog"
+    boost: 2.0
+
+keywords:
+  high_value:
+    - cybercab
+    - fsd
+    - optimus
+    - robotaxi
+    - software update
+    - summer update
+    - full self-driving
+    - tesla
+    - elon musk
+    - whole mars
+  monetization_tags:
+    - Tesla
+    - FSD
+    - Cybercab
+    - TSLA
+    - Robotaxi
+    - Optimus
+
+spam_patterns:
+  - giveaway
+  - randomly selected
+  - send me a dm
+  - send me a friend
+  - invest in
+  - claim your
+  - congratulations you
+  - kindly send
+  - lottery
+  - nikola tesla 120 years
+
+voice:
+  style_notes: |
+    Write like @01Ananto: a real Tesla owner and enthusiast who follows FSD, Cybercab,
+    and software updates closely. Casual but informed. Short punchy lines work great.
+    Sometimes one-liners ("Check your app now", "Some great features are coming").
+    When news is big, add a little context so readers learn something.
+    Never sound like a bot, press release, or hype account. No excessive emojis.
+    Sound human — like you're texting a friend who also owns a Tesla.
